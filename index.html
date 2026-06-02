@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คำนวณคนละครึ่ง พลัส</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; max-width: 400px; margin: auto; background-color: #f9f9f9; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        input, button { width: 100%; padding: 12px; margin: 10px 0; font-size: 16px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { background-color: #0056b3; color: white; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #004494; }
+        .result { background: #e9ecef; padding: 15px; border-radius: 8px; margin-top: 20px; display: none; }
+        .total { font-size: 1.2em; color: #d9534f; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2 style="text-align: center; color: #0056b3;">คนละครึ่ง พลัส</h2>
+        <label>ยอดรวมค่าสินค้า (บาท):</label>
+        <input type="number" id="totalAmount" placeholder="กรอกจำนวนเงิน" autofocus>
+        <button onclick="calculate()">คำนวณ</button>
+
+        <div class="result" id="resultBox">
+            <p>รัฐช่วยจ่าย (สูงสุด 150 บ.): <strong id="govPay">0</strong> บาท</p>
+            <p>คุณต้องจ่ายเอง: <span class="total" id="userPay">0</span> บาท</p>
+        </div>
+    </div>
+
+    <script>
+        function calculate() {
+            let total = parseFloat(document.getElementById('totalAmount').value);
+            if (isNaN(total) || total <= 0) {
+                alert('กรุณากรอกจำนวนเงินให้ถูกต้อง');
+                return;
+            }
+
+            // เงื่อนไข: รัฐออกให้ 50% แต่ไม่เกิน 150 บาทต่อวัน
+            let gov = total / 2;
+            if (gov > 150) {
+                gov = 150; 
+            }
+            let user = total - gov;
+
+            document.getElementById('govPay').innerText = gov.toLocaleString('th-TH', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('userPay').innerText = user.toLocaleString('th-TH', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('resultBox').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
